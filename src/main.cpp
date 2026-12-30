@@ -1,15 +1,13 @@
-#include <iostream>
-#include <SFML/Graphics.hpp>
-#include "stack.hpp"
+#include <cstdlib>
+#include <ctime>
 #include "maze.hpp"
 
 int main() {
 
+	std::srand(static_cast<unsigned int>(std::time(nullptr)));
 	Maze maze;
 	sf::RenderWindow window(sf::VideoMode(800, 600), "Maze");
 	sf::Vector2i mousePos;
-	bool isStartSelected = false;
-	bool isFinishSelected = false;
 	bool isMazeCreated = false;
 	bool pathComputed = false;
 	bool solveMaze = false;
@@ -23,8 +21,10 @@ int main() {
 			}
 			if (event.type == sf::Event::KeyPressed) {
 				if (event.key.code == sf::Keyboard::Escape) window.close();
-				if (event.key.code == sf::Keyboard::S) solveMaze = true;
-				if (event.key.code == sf::Keyboard::R){
+				if (event.key.code == sf::Keyboard::S && maze.hasStart() && maze.hasFinish()) {
+					solveMaze = true;
+				}
+				if (event.key.code == sf::Keyboard::R) {
 					isMazeCreated = false;
 					pathComputed = false;
 					solveMaze = false;
@@ -40,13 +40,11 @@ int main() {
 
 				if (!maze.isValid(row, col)) continue;
 
-				if (!isStartSelected) {
+				if (!maze.hasStart()) {
 					maze.setStart(row, col);
-					isStartSelected = true;
 				}
-				else if (!isFinishSelected) {
+				else if (!maze.hasFinish()) {
 					maze.setFinish(row, col);
-					isFinishSelected = true;
 				}
 			}
 		}
@@ -59,7 +57,7 @@ int main() {
 		if (!isMazeCreated) maze.maze_generation(window);
 		isMazeCreated = true;
 
-		if (isStartSelected && isFinishSelected && !pathComputed && solveMaze) {
+		if (solveMaze && !pathComputed) {
 			maze.djikstra(window);
 			pathComputed = true;
 		}

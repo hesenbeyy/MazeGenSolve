@@ -2,6 +2,8 @@
 #define MAZE_HPP
 
 #include <SFML/Graphics.hpp>
+#include <cstdlib>
+#include <functional>
 #include <vector>
 #include <queue>
 #include <climits>
@@ -36,6 +38,9 @@ public:
 
 	Cell& getCell(int index) { return grid[index]; }
 
+	bool hasStart() const { return startIndex != -1; }
+	bool hasFinish() const { return finishIndex != -1; }
+
 	void setStart(int row, int col) { startIndex = getIndex(row, col); }
 	void setFinish(int row, int col) { finishIndex = getIndex(row, col); }
 
@@ -46,14 +51,14 @@ public:
 		float padding = 2.0f;
 		sf::RectangleShape rect(sf::Vector2f(CELL_SIZE - padding, CELL_SIZE - padding));
 
-		if (startIndex != -1) {
+		if (hasStart()) {
 			Cell& start = getCell(startIndex);
 
 			rect.setPosition(start.col * CELL_SIZE + (padding / 2), start.row * CELL_SIZE + (padding / 2));
 			rect.setFillColor(sf::Color::Red);
 			window.draw(rect);
 		}
-		if (finishIndex != -1) {
+		if (hasFinish()) {
 			Cell& finish = getCell(finishIndex);
 			rect.setPosition(finish.col * CELL_SIZE + (padding / 2), finish.row * CELL_SIZE + (padding / 2));
 			rect.setFillColor(sf::Color::Green);
@@ -187,7 +192,6 @@ public:
 
 	inline void maze_generation(sf::RenderWindow& window) {
 
-		srand(static_cast<unsigned int>(time(NULL)));
 		int currentIndex{ 0 };
 		int neighbourIndex{ 0 };
 		stack.push(currentIndex);
@@ -200,7 +204,7 @@ public:
 
 			if (neighbours.size()) {
 
-				neighbourIndex = neighbours[rand() % neighbours.size()];
+				neighbourIndex = neighbours[std::rand() % neighbours.size()];
 				removeWalls(getCell(currentIndex), getCell(neighbourIndex));
 				getCell(neighbourIndex).visited = true;
 				stack.push(neighbourIndex);
