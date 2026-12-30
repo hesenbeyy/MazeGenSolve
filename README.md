@@ -23,6 +23,7 @@ Once the maze is fully generated, you can interact with the grid:
 * **Left Click (1st time):** Sets the **Start** point (Red).
 * **Left Click (2nd time):** Sets the **Finish** point (Green).
 * **Press `S`:** Starts the Dijkstra Pathfinding visualization.
+* **Press `R`:** Generate a new maze and clear both endpoints and the previous path. Wait for the animation to finish before selecting again.
 * **Press `ESC`:** Closes the window.
 
 ---
@@ -42,7 +43,7 @@ Finds the absolute shortest path between the user-selected start and finish cell
 ## 🏗 Project Structure
 
 ```text
-.
+src/
 ├── main.cpp        # Entry point, event handling, and main loop
 ├── maze.hpp        # Maze class: grid logic, generation, pathfinding, drawing
 ├── stack.hpp       # Custom Stack implementation for DFS backtracking
@@ -65,71 +66,38 @@ Finds the absolute shortest path between the user-selected start and finish cell
 
 ## 🚀 How to Build & Run
 
-### Prerequisites
+Use CMake 3.15+, a C++20 compiler and **SFML 2.6.x** with its development headers. SFML 3 uses a different API. Run the commands below from the repository root. The CMake project lives in `src/`.
 
-* **CMake** (v3.15+)
-* **C++20 Compiler** (MSVC, GCC, or Clang)
-* **SFML 2.6.x**
-
-**Clone the repository:**
-```
-git clone https://github.com/noryzenn/MazeGenSolve.git
+```sh
+git clone https://github.com/hesenbeyy/MazeGenSolve.git
+cd MazeGenSolve
 ```
 
-### 🪟 Windows (Using vcpkg)
+### Windows (PowerShell, Visual Studio)
 
-1. **Install SFML:**
+Install the Desktop development with C++ workload and a matching x64 MSVC build of SFML 2.6.x. Replace the example path with your extracted SFML directory. Use a CMake version that supports your installed Visual Studio generator.
+
 ```powershell
-vcpkg install sfml:x64-windows
-
-```
-
-
-2. **Build the project:**
-```powershell
-# Replace C:/vcpkg with your actual path
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -G "Visual Studio 18 2026"
+$sfml = "C:\SDKs\SFML-2.6.2"
+cmake -S src -B build -A x64 "-DSFML_DIR=$sfml\lib\cmake\SFML"
 cmake --build build --config Release
-
+$env:Path = "$sfml\bin;$env:Path"
+.\build\Release\MazeGenerator.exe
 ```
 
+### Linux and macOS
 
+On Ubuntu or Debian, check `apt-cache policy libsfml-dev`. If the candidate is 2.6.x, install it with `sudo apt install build-essential cmake libsfml-dev`. On macOS, install the Xcode command line tools and CMake. If your package manager does not supply 2.6.x, install SFML 2.6.x separately and append `-DSFML_DIR=/path/to/lib/cmake/SFML` to the configure command, pointing to the directory containing `SFMLConfig.cmake`.
 
-### 🐧 Linux (Ubuntu/Debian)
-
-1. **Install SFML:**
-```bash
-sudo apt-get install libsfml-dev
-
-```
-
-
-2. **Build the project:**
-```bash
-cmake -S . -B build
+```sh
+cmake -S src -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-
+./build/MazeGenerator
 ```
 
+### Check reset
 
-
-### 🍎 macOS
-
-1. **Install SFML:**
-```bash
-brew install sfml
-
-```
-
-
-2. **Build the project:**
-```bash
-cmake -S . -B build
-cmake --build build
-
-```
-
-
+Select two cells, press `S` and wait for the path. Press `R`, then press `S` before selecting new cells. No search should start. Select two different cells and check that the red and green markers appear and that `S` solves the new maze. Repeat after selecting only the start cell.
 
 ---
 
