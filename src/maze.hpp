@@ -76,7 +76,7 @@ public:
 			rect.setFillColor(sf::Color(227, 38, 54, 255));
 			window.draw(rect);
 		}
-		else if (c.visited_djikstra) {
+		else if (c.visited_dijkstra) {
 			sf::RectangleShape rect(sf::Vector2f(CELL_SIZE, CELL_SIZE));
 			rect.setPosition(float(x), float(y));
 			rect.setFillColor(sf::Color(255, 165, 0, 150));
@@ -250,22 +250,22 @@ public:
 		int c = current.col;
 
 		// TOP 
-		if (isValid(r - 1, c) && !getCell(getIndex(r - 1, c)).visited_djikstra && !current.walls[TOP]) {
+		if (isValid(r - 1, c) && !getCell(getIndex(r - 1, c)).visited_dijkstra && !current.walls[TOP]) {
 			neighbours.push_back(getIndex(r - 1, c));
 		}
 
 		// BOTTOM
-		if (isValid(r + 1, c) && !getCell(getIndex(r + 1, c)).visited_djikstra && !current.walls[BOTTOM]) {
+		if (isValid(r + 1, c) && !getCell(getIndex(r + 1, c)).visited_dijkstra && !current.walls[BOTTOM]) {
 			neighbours.push_back(getIndex(r + 1, c));
 		}
 
 		// LEFT
-		if (isValid(r, c - 1) && !getCell(getIndex(r, c - 1)).visited_djikstra && !current.walls[LEFT]) {
+		if (isValid(r, c - 1) && !getCell(getIndex(r, c - 1)).visited_dijkstra && !current.walls[LEFT]) {
 			neighbours.push_back(getIndex(r, c - 1));
 		}
 
 		// RIGHT
-		if (isValid(r, c + 1) && !getCell(getIndex(r, c + 1)).visited_djikstra && !current.walls[RIGHT]) {
+		if (isValid(r, c + 1) && !getCell(getIndex(r, c + 1)).visited_dijkstra && !current.walls[RIGHT]) {
 			neighbours.push_back(getIndex(r, c + 1));
 		}
 
@@ -287,7 +287,7 @@ public:
 
 	
 
-	void djikstra(sf::RenderWindow& window) {
+	void dijkstra(sf::RenderWindow& window) {
 
 		std::priority_queue<
 			std::pair<int, int>,
@@ -303,8 +303,8 @@ public:
 			pq.pop();
 
 			Cell& current = getCell(currentIndex);
-			if (current.visited_djikstra) continue;
-			current.visited_djikstra = true;
+			if (current.visited_dijkstra) continue;
+			current.visited_dijkstra = true;
 			window.clear(sf::Color::Black);
 			drawGrid(window);
 			drawStartFinish(window);

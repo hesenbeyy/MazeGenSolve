@@ -19,9 +19,9 @@ struct Cell {
 	bool visited = false;
 	bool walls[4] = { true, true, true, true };
 
-	// Djikstra Part
+	// Dijkstra Part
 
-	bool visited_djikstra = false;
+	bool visited_dijkstra = false;
 	bool path = false;
 	int distance;
 	int previous;

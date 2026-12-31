@@ -58,7 +58,7 @@ int main() {
 		isMazeCreated = true;
 
 		if (solveMaze && !pathComputed) {
-			maze.djikstra(window);
+			maze.dijkstra(window);
 			pathComputed = true;
 		}
 	}
