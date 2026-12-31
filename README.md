@@ -1,5 +1,7 @@
 # 🧩 Maze Generator & Pathfinding Visualizer (C++ / SFML)
 
+[![CI](https://github.com/hesenbeyy/MazeGenSolve/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/hesenbeyy/MazeGenSolve/actions/workflows/ci.yml)
+
 A visual maze generation and pathfinding project built using C++ and SFML.
 
 This project demonstrates algorithmic maze generation and shortest-path finding with real-time, step-by-step visualization. It allows users to watch the computer carve out a perfect maze, interactively select their start and finish points, and watch Dijkstra's algorithm hunt for the most efficient route.
