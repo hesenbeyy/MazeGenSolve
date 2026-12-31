@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxcursor-dev libxi-dev libudev-dev libgl1-mesa-dev libfreetype-dev
+      - name: Check out SFML 2.6.2
+        uses: actions/checkout@v4
+        with:
+          repository: SFML/SFML
+          ref: 5383d2b3948f805af55c9f8a4587ac72ec5981d1
+          path: vendor/SFML
+      - name: Build and install SFML
+        shell: bash
+        run: |
+          cmake -S vendor/SFML -B build-sfml -DCMAKE_BUILD_TYPE=Release -DSFML_BUILD_AUDIO=OFF -DSFML_BUILD_NETWORK=OFF -DSFML_BUILD_FRAMEWORKS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          cmake --build build-sfml --config Release --parallel 4
+          cmake --install build-sfml --config Release --prefix "$PWD/deps"
+      - name: Configure
+        shell: bash
+        run: cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/deps"
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
